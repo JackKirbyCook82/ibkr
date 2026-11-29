@@ -34,7 +34,7 @@ class IbkrBarsPage(IbkrPage, ABC):
     def __call__(self, *args, product, price, frequency, history, **kwargs):
         assert frequency is not None and bool(frequency)
         assert history is not None and bool(history)
-        history = DateRange([Datetime.combine(date, Time.min, tzinfo=ZoneInfo("America/New_York")).astimezone(Timezone.utc) for date in history])
+        history = DateRange.create([Datetime.combine(date, Time.min, tzinfo=ZoneInfo("America/New_York")).astimezone(Timezone.utc) for date in history])
         duration = history.maximum - history.minimum
         try: security = product["security"]
         except KeyError: security = self.source.security(product)
