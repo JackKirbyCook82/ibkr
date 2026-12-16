@@ -68,7 +68,7 @@ class IbkrBarsDownloader(IbkrStream):
         if not bool(products): return None
         bars = list(self.downloader(products, **kwargs))
         if not bars: return None
-        bars = pd.concat(list(bars), axis=0)
+        bars = pd.concat(list(bars), axis=0, ignore_index=True)
         return bars
 
     def downloader(self, products, /, **kwargs):
@@ -76,7 +76,6 @@ class IbkrBarsDownloader(IbkrStream):
             parameters = dict(product=product, price=self.price)
             bars = self.page(**parameters, **kwargs)
             bars = bars.sort_values(by="datetime", ascending=False, inplace=False)
-            bars = bars.reset_index(drop=True, inplace=False)
             if bars is None or bool(bars.empty): continue
             yield bars
 

@@ -53,7 +53,7 @@ class IbkrFrequencies(metaclass=CollectionMeta):
 
     def __new__(cls, frequency):
         by, span = frequency.by, frequency.span
-        frequencies = {frequency.by: frequency for frequency in dict(cls).values()}
+        frequencies = {frequency.by: frequency for frequency in cls.values()}
         if by not in frequencies.keys(): raise IbkrFrequencyByError()
         if span not in frequencies[by].span: raise IbkrFrequencySpanError()
         return f"{int(span)} {str(frequencies[by].code)}{'s' if span > 1 else ''}"

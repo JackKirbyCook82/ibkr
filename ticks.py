@@ -72,7 +72,7 @@ class IbkrTicksDownloader(IbkrStream):
         if not bool(products): return None
         ticks = list(self.downloader(products, **kwargs))
         if not ticks: return None
-        ticks = pd.concat(list(ticks), axis=0)
+        ticks = pd.concat(list(ticks), axis=0, ignore_index=True)
         return ticks
 
     def downloader(self, products, /, **kwargs):
@@ -80,7 +80,6 @@ class IbkrTicksDownloader(IbkrStream):
             parameters = dict(product=product, price=self.price)
             ticks = self.page(**parameters, **kwargs)
             ticks = ticks.sort_values(by="datetime", ascending=False, inplace=False)
-            ticks = ticks.reset_index(drop=True, inplace=False)
             if ticks is None or bool(ticks.empty): continue
             yield ticks
 
